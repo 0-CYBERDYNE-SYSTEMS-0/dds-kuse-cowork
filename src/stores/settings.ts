@@ -62,6 +62,22 @@ export const PROVIDER_PRESETS: Record<string, ProviderConfig> = {
     authType: "bearer",
     description: "Minimax Official API",
   },
+  zai: {
+    id: "zai",
+    name: "Zai (Zhipu)",
+    baseUrl: "https://api.z.ai/api/coding/paas/v4",
+    apiFormat: "openai-compatible",
+    authType: "bearer",
+    description: "Zhipu GLM Models (US endpoint)",
+  },
+  nvidia: {
+    id: "nvidia",
+    name: "NVIDIA AI Foundation",
+    baseUrl: "https://integrate.api.nvidia.com/v1",
+    apiFormat: "openai-compatible",
+    authType: "bearer",
+    description: "NVIDIA endpoints (Kimi, DeepSeek, etc)",
+  },
 
   // Local inference services
   ollama: {
@@ -180,6 +196,14 @@ export const AVAILABLE_MODELS = [
 
   // Minimax Models
   { id: "minimax-m2.1", name: "Minimax M2.1", description: "Advanced Chinese model", provider: "minimax", baseUrl: "https://api.minimax.chat" },
+  { id: "minimax-m2.5", name: "Minimax M2.5", description: "Latest Minimax model", provider: "minimax", baseUrl: "https://api.minimax.chat" },
+
+  // ========== Zai (Zhipu) GLM Models ==========
+  { id: "glm-4.7", name: "GLM 4.7", description: "Zhipu's latest generation", provider: "zai", baseUrl: "https://api.z.ai/api/coding/paas/v4" },
+  { id: "glm-5", name: "GLM 5", description: "Zhipu's most advanced model", provider: "zai", baseUrl: "https://api.z.ai/api/coding/paas/v4" },
+
+  // ========== NVIDIA AI Foundation ==========
+  { id: "moonshotai/kimi-k2.5", name: "Kimi K2.5", description: "via NVIDIA endpoint", provider: "nvidia", baseUrl: "https://integrate.api.nvidia.com/v1" },
 
   // ========== Local Inference (Ollama) ==========
   { id: "llama3.3:latest", name: "Llama 3.3 8B", description: "Meta's latest open source model", provider: "ollama", baseUrl: "http://localhost:11434" },

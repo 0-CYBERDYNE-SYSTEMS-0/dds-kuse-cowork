@@ -166,6 +166,20 @@ impl ProviderConfig {
                 api_format: ApiFormat::OpenAICompatible,
                 auth_type: AuthType::Bearer,
             },
+            "zai" => Self {
+                id: "zai".to_string(),
+                name: "Zai (Zhipu)".to_string(),
+                base_url: "https://api.z.ai/api/coding/paas/v4".to_string(),
+                api_format: ApiFormat::OpenAICompatible,
+                auth_type: AuthType::Bearer,
+            },
+            "nvidia" => Self {
+                id: "nvidia".to_string(),
+                name: "NVIDIA AI Foundation".to_string(),
+                base_url: "https://integrate.api.nvidia.com/v1".to_string(),
+                api_format: ApiFormat::OpenAICompatible,
+                auth_type: AuthType::Bearer,
+            },
 
             // Default/Custom - assume OpenAI compatible
             _ => Self {
@@ -181,6 +195,11 @@ impl ProviderConfig {
     /// Infer provider from model name
     pub fn from_model(model: &str) -> Self {
         let model_lower = model.to_lowercase();
+
+        // Check NVIDIA-served models (moonshotai/ prefix)
+        if model_lower.starts_with("moonshotai/") {
+            return Self::from_preset("nvidia");
+        }
 
         // Check OpenRouter format first (contains slash with known prefix)
         if model_lower.starts_with("anthropic/") || model_lower.starts_with("openai/") || model_lower.starts_with("meta-llama/") || model_lower.starts_with("deepseek/") {
@@ -204,6 +223,10 @@ impl ProviderConfig {
             Self::from_preset("google")
         } else if model_lower.contains("minimax") {
             Self::from_preset("minimax")
+        } else if model_lower.starts_with("glm") {
+            Self::from_preset("zai")
+        } else if model_lower.contains("kimi") {
+            Self::from_preset("nvidia")
         } else {
             // Default to Anthropic
             Self::from_preset("anthropic")
@@ -285,7 +308,9 @@ impl LLMClient {
         match self.provider_config.api_format {
             ApiFormat::Anthropic => format!("{}/v1/messages", base),
             ApiFormat::OpenAI | ApiFormat::OpenAICompatible => {
-                if base.ends_with("/v1") {
+                // Handle versioned path suffixes like /v1, /v2, /v4 etc.
+                let version_re = regex::Regex::new(r"/v\d+$").unwrap();
+                if version_re.is_match(base) || base.ends_with("/v1") {
                     format!("{}/chat/completions", base)
                 } else {
                     format!("{}/v1/chat/completions", base)

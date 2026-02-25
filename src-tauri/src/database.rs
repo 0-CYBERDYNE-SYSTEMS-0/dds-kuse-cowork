@@ -73,6 +73,10 @@ impl Settings {
             "google".to_string()
         } else if model_lower.contains("minimax") {
             "minimax".to_string()
+        } else if model_lower.starts_with("glm") {
+            "zai".to_string()
+        } else if model_lower.starts_with("moonshotai/") || model_lower.contains("kimi") {
+            "nvidia".to_string()
         } else if model_lower.starts_with("anthropic/") || model_lower.starts_with("openai/") || model_lower.starts_with("meta-llama/") || model_lower.starts_with("deepseek/") {
             "openrouter".to_string()
         } else if model_lower.contains(":") {

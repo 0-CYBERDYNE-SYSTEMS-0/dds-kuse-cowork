@@ -68,11 +68,11 @@ const ModelSelector: Component<ModelSelectorProps> = (props) => {
   const cloudProviderCategories = {
     official: {
       name: "Official API",
-      providers: ["anthropic", "openai", "google", "minimax", "deepseek"]
+      providers: ["anthropic", "openai", "google", "minimax", "deepseek", "zai"]
     },
     aggregator: {
       name: "Aggregation Services",
-      providers: ["openrouter", "together", "groq", "siliconflow"]
+      providers: ["openrouter", "together", "groq", "siliconflow", "nvidia"]
     }
   };
 
